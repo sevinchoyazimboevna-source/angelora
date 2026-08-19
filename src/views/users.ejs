@@ -1,0 +1,65 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/users.css" />
+
+<body>
+  <div class="admin">
+    <%- include('includes/sidebar', { active: 'users' }) %>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Users</h1>
+          <p>Manage admin accounts</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="user-search" placeholder="Search by name or phone..." />
+      </div>
+
+      <table id="users-table">
+        <thead>
+          <tr>
+            <th style="width: 40px">#</th>
+            <th>User</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function (u, i) { %>
+            <tr class="user-row" data-id="<%= u._id %>" data-name="<%= u.memberNick %>" data-phone="<%= u.memberPhone %>">
+              <td><%= i + 1 %></td>
+              <td><%= u.memberNick %></td>
+              <td><%= u.memberPhone %></td>
+              <td><%= u.memberType %></td>
+              <td><%= new Date(u.createdAt).toLocaleDateString() %></td>
+              <td>
+                <div class="row-actions">
+                  <select class="status-mini member-status" id="<%= u._id %>">
+                    <option value="ACTIVE" <%= u.memberStatus === 'ACTIVE' ? 'selected' : '' %>>Active</option>
+                    <option value="BLOCK" <%= u.memberStatus === 'BLOCK' ? 'selected' : '' %>>Blocked</option>
+                  </select>
+
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+
+      <p class="empty-state" id="no-results" style="display: none">No users found</p>
+      <% if (!users || users.length === 0) { %>
+        <p class="empty-state">No users found</p>
+      <% } %>
+    </main>
+  </div>
+
+  <script type="text/javascript" src="/js/users.js"></script>
+</body>
+
+<%- include('includes/footer') %>

@@ -1,0 +1,42 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/login.css" />
+
+<body>
+  <div class="auth-page">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <h1>Enter</h1>
+        <a href="/admin" class="auth-back">Go back Home</a>
+
+        <form action="/admin/login" method="POST">
+          <div class="field">
+            <label>Name <span class="req">*</span></label>
+            <input
+              type="text"
+              name="memberNick"
+              class="member-nick"
+              placeholder="Your name"
+              required
+            />
+          </div>
+          <div class="field">
+            <label>Password <span class="req">*</span></label>
+            <input
+              type="password"
+              name="memberPassword"
+              class="member-password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button class="btn btn-black" name="login" type="submit">Login</button>
+        </form>
+      </div>
+
+      <p class="auth-foot">Don't have an account? <a href="/admin/signup"><b>Signup</b></a></p>
+    </div>
+  </div>
+</body>
+
+<%- include('includes/footer') %>

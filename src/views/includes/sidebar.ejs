@@ -1,0 +1,30 @@
+<aside class="sidebar">
+  <div class="brand">
+    <i class="fa-solid fa-gem"></i>
+    <span>ANGELORA<br />FINE JEWELRY</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      href="/admin/dashboard"
+      class="<%= active === 'dashboard' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-table-cells-large"></i> Home
+    </a>
+    <a
+      href="/admin/product/all"
+      class="<%= active === 'products' ? 'active' : '' %>"
+    >
+      <i class="fa-solid fa-box"></i> Products
+    </a>
+    <a href="/admin/user/all" class="<%= active === 'users' ? 'active' : '' %>">
+      <i class="fa-solid fa-users"></i> Users
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <a href="/admin/logout" onclick="return confirm('Do you want to logout?');">
+      <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+    </a>
+  </div>
+</aside>

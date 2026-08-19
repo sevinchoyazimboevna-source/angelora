@@ -1,0 +1,45 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/dashboard.css" />
+
+<body>
+  <div class="admin">
+    <%- include('includes/sidebar', { active: 'dashboard' }) %>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Home</h1>
+          <p>Overview of your store</p>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-top"><span>Total Products</span> <i class="fa-solid fa-box"></i></div>
+          <div class="stat-value"><%= stats.total %></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Active</span> <i class="fa-solid fa-gem"></i></div>
+          <div class="stat-value">77</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Low Stock</span> <i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="stat-value"><%= stats.lowStock %></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Users</span> <i class="fa-solid fa-users"></i></div>
+          <div class="stat-value"><%= stats.users %></div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <i class="fa-solid fa-gem"></i>
+        <h2>Every piece tells a story</h2>
+        <p>Curated jewelry, crafted with timeless devotion — designed to shine for the moments that matter most.</p>
+      </div>
+    </main>
+  </div>
+</body>
+
+<%- include('includes/footer') %>

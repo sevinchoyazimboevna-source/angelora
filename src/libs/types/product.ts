@@ -1,0 +1,56 @@
+import { ObjectId } from "mongoose";
+import {
+  ProductCollection,
+  ProductStatus,
+  ProductMaterial,
+  ProductCarat,
+} from "../enums/product.enum";
+
+export interface Product {
+  _id: ObjectId;
+  productStatus: ProductStatus;
+  productCollection: ProductCollection;
+  productName: string;
+  productPrice: number;
+  productLeftCount: number;
+  productMaterial: ProductMaterial;
+  productCarat: ProductCarat;
+  productDesc?: string;
+  productImages: string[];
+  productViews: number;
+}
+
+export interface ProductUpdateInput {
+  _id: ObjectId;
+  productStatus?: ProductStatus;
+  productCollection?: ProductCollection;
+  productName?: string;
+  productPrice?: number;
+  productLeftCount?: number;
+  productMaterial?: ProductMaterial;
+  productCarat?: ProductCarat;
+  productDesc?: string;
+  productImages?: string[];
+  productViews?: number;
+}
+
+export interface ProductInput {
+  productStatus?: ProductStatus;
+  productCollection: ProductCollection;
+  productName: string;
+  productPrice: number;
+  productLeftCount: number;
+  productMaterial: ProductMaterial;
+  productCarat: ProductCarat;
+  productDesc?: string;
+  productImages?: string[];
+  productViews?: number;
+}
+
+export interface ProductInquery {
+  order: string;
+  page: number;
+  limit: number;
+  productCollection?: ProductCollection;
+  search?: string;
+}
