@@ -44,6 +44,11 @@ const ProductSchema = new Schema(
       type: String,
     },
 
+    productFeatured: {
+    type: Boolean,
+    default: false,
+    },
+
     productImages: {
       type: [String],
       default: [],
