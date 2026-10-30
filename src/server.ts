@@ -3,7 +3,7 @@ dotenv.config();
 
 //tcp1
 import mongoose from "mongoose";
-import app from "./app";
+import server from "./app";
 mongoose.set("strictQuery", true); // warningni o'chirish
 mongoose
   .connect(process.env.MONGO_URL as string, {})
@@ -11,7 +11,7 @@ mongoose
     console.log("Succesfully");
     const PORT = process.env.PORT ?? 3007;
 
-    app.listen(PORT, function () {
+    server.listen(PORT, function () {
       console.info(`The server is running succesfully on port: ${PORT}`);
       console.log(`Admin Project on http://localhost:${3007}/admin \n`);
     });
